@@ -1,0 +1,9 @@
+/* goalsystems / goalbus — Design System
+ * Single entry point. Consumers link this one file.
+ * This file is @import lines only — see token files for actual rules. */
+
+@import url("./tokens/fonts.css");
+@import url("./tokens/colors.css");
+@import url("./tokens/typography.css");
+@import url("./tokens/spacing.css");
+@import url("./tokens/charts.css");

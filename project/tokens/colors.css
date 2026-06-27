@@ -1,0 +1,48 @@
+/* goalsystems / goalbus — Color tokens
+ * Closed palette. Dark-first. Max one accent per piece, two tones of teal.
+ * See Design.md §2. */
+
+:root {
+  /* ---- Base palette ---- */
+  --gs-bg-deep: #00001B;        /* absolute base for every dark piece */
+  --gs-bg-mid: #1C2341;         /* secondary plane, gradient mid-stop */
+  --gs-bg-card: #0C102C;        /* cards, nodes, floating elements */
+  --gs-bg-app: #0A0D1F;         /* goalbus app canvas */
+
+  --gs-accent-bright: #6DFFE7;  /* eyebrows, labels, terminals, hero period */
+  --gs-accent-base: #29CBB5;    /* CTA, map lines, accent borders, logo dot */
+
+  --gs-text-primary: #f3f7f8;   /* titles, data, names — read first */
+  --gs-text-muted: #9db2bc;     /* body, subtitles, metadata, addresses */
+
+  /* ---- Semantic status (goalbus UI) ---- */
+  --gs-status-ok: #29CBB5;
+  --gs-status-warn: #F59E0B;
+  --gs-status-error: #EF4444;
+
+  /* ---- Lines, separators, overlays ---- */
+  --gs-halo-teal: rgba(41, 203, 181, 0.22);     /* decorative halo */
+  --gs-line-soft: rgba(157, 178, 188, 0.18);    /* footer separator */
+  --gs-line-vert: rgba(157, 178, 188, 0.20);    /* vertical separator */
+  --gs-line-card: rgba(157, 178, 188, 0.12);    /* card border */
+  --gs-line-row: rgba(157, 178, 188, 0.08);     /* table row divider */
+  --gs-line-nav: rgba(157, 178, 188, 0.10);     /* navbar border */
+  --gs-route-line: rgba(109, 255, 231, 0.55);   /* route connector */
+  --gs-accent-wash: rgba(41, 203, 181, 0.10);   /* badge fill, selected cell */
+  --gs-accent-wash-strong: rgba(41, 203, 181, 0.08);
+
+  /* ---- Canonical dark background image (Design.md §2.3) ---- */
+  --gs-bg-gradient:
+    radial-gradient(120% 90% at 88% 8%,  rgba(41,203,181,0.22) 0%, rgba(28,35,65,0.50) 35%, rgba(0,0,27,0) 65%),
+    radial-gradient(80%  60% at 15% 100%, rgba(28,35,65,0.35)   0%, rgba(0,0,27,0)      55%),
+    linear-gradient(150deg, #1C2341 0%, #00001B 100%);
+
+  /* ---- Semantic aliases ---- */
+  --gs-surface: var(--gs-bg-deep);
+  --gs-surface-card: var(--gs-bg-card);
+  --gs-text-body: var(--gs-text-muted);
+  --gs-text-heading: var(--gs-text-primary);
+  --gs-cta-bg: var(--gs-accent-base);
+  --gs-cta-text: var(--gs-bg-deep);
+  --gs-focus-ring: var(--gs-accent-bright);
+}

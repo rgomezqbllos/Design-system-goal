@@ -1,0 +1,40 @@
+/* goalsystems / goalbus — Typography tokens
+ * Single family: Montserrat, weights 400 and 700 ONLY.
+ * See Design.md §3. */
+
+:root {
+  --gs-font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gs-weight-regular: 400;
+  --gs-weight-bold: 700;
+
+  /* ---- Type scale (px values from Design.md §3.1) ---- */
+  --gs-size-eyebrow: 15px;       /* 13–17px label/eyebrow */
+  --gs-size-hero-xl: 120px;      /* short hero, e.g. "Demo Day." */
+  --gs-size-hero: 76px;          /* 2-line hero */
+  --gs-size-section: 60px;       /* slide section title */
+  --gs-size-data: 34px;          /* highlighted datum (date, time, km) */
+  --gs-size-name: 24px;          /* person name */
+  --gs-size-body: 22px;          /* body / description */
+  --gs-size-meta: 21px;          /* address / secondary metadata */
+  --gs-size-role: 13px;          /* person role / CTA label */
+  --gs-size-ui: 14px;            /* table / UI text */
+  --gs-size-ui-sm: 13px;         /* dense UI text */
+  --gs-size-ui-xs: 12px;         /* column headers, line badges */
+
+  /* ---- Tracking ---- */
+  --gs-track-hero: -3px;         /* hero titles ≥76px */
+  --gs-track-section: -2px;      /* section titles ≥56px */
+  --gs-track-name: -0.5px;
+  --gs-track-eyebrow: 3px;       /* eyebrows / route labels (3–4px) */
+  --gs-track-label: 2px;         /* CTA labels, roles, badges */
+  --gs-track-col: 1px;           /* table column headers */
+
+  /* ---- Line height ---- */
+  --gs-leading-hero: 1.05;
+  --gs-leading-body: 1.4;
+  --gs-leading-tight: 1.1;
+
+  /* ---- Semantic aliases ---- */
+  --gs-font-display: var(--gs-font);
+  --gs-font-body: var(--gs-font);
+}

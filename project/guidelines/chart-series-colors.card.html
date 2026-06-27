@@ -1,0 +1,27 @@
+<!-- @dsCard group="Colors" viewport="700x160" name="Chart series palette" subtitle="5 coordinated tones for multi-series charts — dark-background optimized" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; background: var(--gs-bg-deep); font-family: var(--gs-font); }
+  .wrap { display: flex; gap: 12px; padding: 22px 24px; }
+  .sw { flex: 1; border-radius: 6px; border: 1px solid var(--gs-line-card); overflow: hidden; }
+  .chip { height: 72px; display: flex; align-items: flex-end; padding: 10px 12px; }
+  .use { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(0,0,27,0.75); }
+  .meta { padding: 10px 12px; }
+  .name { color: var(--gs-text-primary); font-size: 12px; font-weight: 700; }
+  .hex  { color: var(--gs-text-muted); font-size: 11px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sw"><div class="chip" style="background:var(--gs-chart-1)"><span class="use">1st series</span></div><div class="meta"><div class="name">chart-1</div><div class="hex">#6DFFE7</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--gs-chart-2)"><span class="use">2nd series</span></div><div class="meta"><div class="name">chart-2</div><div class="hex">#60C6FF</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--gs-chart-3)"><span class="use">3rd series</span></div><div class="meta"><div class="name">chart-3</div><div class="hex">#A78BFA</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--gs-chart-4)"><span class="use">4th series</span></div><div class="meta"><div class="name">chart-4</div><div class="hex">#34D399</div></div></div>
+  <div class="sw"><div class="chip" style="background:var(--gs-chart-5)"><span class="use">5th series</span></div><div class="meta"><div class="name">chart-5</div><div class="hex">#FB7185</div></div></div>
+</div>
+</body>
+</html>

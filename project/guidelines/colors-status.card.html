@@ -1,0 +1,23 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Semantic status" subtitle="goalbus UI: ok, warning, error" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; background: var(--gs-bg-deep); font-family: var(--gs-font); }
+  .wrap { display: flex; gap: 14px; padding: 22px 24px; }
+  .sw { flex: 1; display:flex; align-items:center; gap:12px; padding: 16px 18px; border-radius: 6px; border: 1px solid var(--gs-line-card); background: var(--gs-bg-card); }
+  .dot { width: 14px; height:14px; border-radius:999px; flex:none; }
+  .name { color: var(--gs-text-primary); font-size: 13px; font-weight: 700; }
+  .hex { color: var(--gs-text-muted); font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sw"><span class="dot" style="background:#29CBB5"></span><div><div class="name">status-ok</div><div class="hex">#29CBB5 · publicado</div></div></div>
+  <div class="sw"><span class="dot" style="background:#F59E0B"></span><div><div class="name">status-warn</div><div class="hex">#F59E0B · conflicto</div></div></div>
+  <div class="sw"><span class="dot" style="background:#EF4444"></span><div><div class="name">status-error</div><div class="hex">#EF4444 · fuera de rango</div></div></div>
+</div>
+</body>
+</html>

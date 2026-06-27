@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Goal node white">
+  <title>Goal node white</title>
+  <desc>Standalone Goal node symbol with white outer O volume and mint center.</desc>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M64 120C94.9279 120 120 94.9279 120 64C120 33.0721 94.9279 8 64 8C33.0721 8 8 33.0721 8 64C8 94.9279 33.0721 120 64 120ZM64 98C82.7777 98 98 82.7777 98 64C98 45.2223 82.7777 30 64 30C45.2223 30 30 45.2223 30 64C30 82.7777 45.2223 98 64 98Z" fill="#F3F7F8"></path>
+  <circle cx="64" cy="64" r="34" fill="#6DFFE7"></circle>
+</svg>

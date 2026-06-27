@@ -1,0 +1,47 @@
+/* goalsystems / goalbus — Spacing & layout tokens
+ * See Design.md §4. */
+
+:root {
+  /* ---- Spacing scale ---- */
+  --gs-space-1: 4px;
+  --gs-space-2: 8px;
+  --gs-space-3: 14px;
+  --gs-space-4: 20px;
+  --gs-space-5: 28px;
+  --gs-space-6: 36px;
+  --gs-space-7: 56px;
+  --gs-space-8: 60px;
+  --gs-space-9: 80px;
+
+  /* ---- Named layout spacings (marketing pieces) ---- */
+  --gs-pad-square: 76px 80px 72px;   /* 1080×1080 interior padding */
+  --gs-pad-slide: 80px;              /* slide minimum padding all sides */
+  --gs-gap-bullets: 28px;            /* between route detail bullets */
+  --gs-gap-node-text: 30px;          /* route node ↔ text */
+  --gs-gap-contacts: 36px;           /* footer contacts */
+  --gs-mt-eyebrow: 56px;             /* eyebrow margin-top */
+  --gs-spacer-hero: 60px;            /* hero ↔ details */
+  --gs-pad-footer: 28px;             /* footer padding-top */
+
+  /* ---- Canvas dimensions ---- */
+  --gs-canvas-square: 1080px;
+  --gs-canvas-slide-w: 1920px;
+  --gs-canvas-slide-h: 1080px;
+
+  /* ---- Radii (Design.md: max 8px on rectangular UI) ---- */
+  --gs-radius-sm: 4px;        /* buttons, cards, line badges */
+  --gs-radius-md: 8px;        /* larger UI containers (max) */
+  --gs-radius-pill: 999px;    /* pills, nodes, toggles */
+
+  /* ---- UI metrics ---- */
+  --gs-navbar-h: 52px;
+  --gs-row-h: 40px;
+  --gs-hit-target: 44px;      /* mobile minimum */
+  --gs-logo-header: 56px;
+  --gs-logo-inline: 20px;
+
+  /* ---- Shadows (black/dark only — no colored shadows) ---- */
+  --gs-shadow-screenshot: 0 30px 80px rgba(0, 0, 0, 0.6);
+  --gs-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --gs-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+}

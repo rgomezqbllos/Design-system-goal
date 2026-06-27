@@ -1,0 +1,284 @@
+<!-- @dsCard group="Components" viewport="700x940" name="Charts — Data Visualization" subtitle="Gantt, KPI, Line, Bar, Donut, ProcessFlow, HierarchyTree, Heatmap, Sparkline" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  html, body { margin: 0; background: var(--gs-bg-deep); font-family: var(--gs-font); }
+  #root { padding: 24px 28px; display: flex; flex-direction: column; gap: 28px; }
+  .sec { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gs-text-muted); margin-bottom: 10px; }
+  .row { display: flex; gap: 20px; align-items: flex-start; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+
+const { LineChart, BarChart, DonutChart, Sparkline, KPIStat, ProcessFlow, HierarchyTree, Heatmap } = window.GoalsystemsDesignSystem_5f544d;
+
+/* ── GanttChart v3 — matched to goalbus suite visual ── */
+function GanttChart({
+  rows = [], blocks = [], timeStart = 5, timeEnd = 23,
+  rowHeight = 80, labelWidth = 148, labels = {}, style, ...rest
+}) {
+  const L = { rowHeader: "Vehicle", deadheadTitle: "Empty trip", ...labels };
+  const [tip, setTip] = React.useState(null);
+  const span = timeEnd - timeStart;
+  const fmt = (h) => {
+    const hh = Math.floor(h) % 24, mm = Math.round((h - Math.floor(h)) * 60);
+    return `${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`;
+  };
+  const toPct  = (h) => (h - timeStart) / span * 100;
+  const toLeft = (h) => `${toPct(h)}%`;
+
+  // Hour ticks + half-hour ticks
+  const ticks = []; for (let h = Math.ceil(timeStart); h <= timeEnd; h++) ticks.push(h);
+  const halfTicks = []; for (let h = timeStart + 0.5; h < timeEnd; h += 0.5) {
+    if (h !== Math.floor(h)) halfTicks.push(h);
+  }
+
+  const HEADER_H = 36;
+  const TRACK_TOP = 10;
+  const LABEL_H   = 28;  // label zone height at bottom of each row
+  const BLOCK_BOTTOM = LABEL_H;
+  const LABEL_TOP  = rowHeight - LABEL_H + 4;
+  const AW = 11; // arrow flange width
+
+  const arrowPath = (dir) => dir === "left"
+    ? `polygon(${AW}px 0, 100% 0, 100% 100%, ${AW}px 100%, 0 50%)`
+    : `polygon(0 0, calc(100% - ${AW}px) 0, 100% 50%, calc(100% - ${AW}px) 100%, 0 100%)`;
+
+  return (
+    <div style={{ fontFamily:"var(--gs-font)", userSelect:"none", position:"relative", ...style }} {...rest}>
+
+      {/* ── Header ── */}
+      <div style={{ display:"flex" }}>
+        <div style={{ width:labelWidth, flex:"none", height:HEADER_H, background:"var(--gs-bg-card)", borderBottom:"1px solid var(--gs-line-row)", borderRight:"1px solid var(--gs-line-row)", display:"flex", alignItems:"center", padding:"0 16px" }}>
+          <span style={{ fontSize:"10px", fontWeight:700, textTransform:"uppercase", letterSpacing:"2.5px", color:"var(--gs-text-muted)" }}>{L.rowHeader}</span>
+        </div>
+        <div data-comment-anchor="917a875e7e-div-29-9" style={{ flex:1, height:HEADER_H, background:"var(--gs-bg-card)", borderBottom:"1px solid var(--gs-line-row)", position:"relative", overflow:"hidden" }}>
+          {/* Hour labels */}
+          {ticks.map(h => (
+            <React.Fragment key={h}>
+              <span style={{ position:"absolute", left:toLeft(h), transform:"translateX(-50%)", top:0, height:HEADER_H - 10, display:"flex", alignItems:"center", fontSize:"11px", color:"var(--gs-chart-label)", fontVariantNumeric:"tabular-nums", whiteSpace:"nowrap", fontWeight:600 }}>{fmt(h)}</span>
+              {/* hour tick */}
+              <div style={{ position:"absolute", left:toLeft(h), bottom:0, width:"1px", height:8, background:"rgba(157,178,188,0.35)" }} />
+            </React.Fragment>
+          ))}
+          {/* 30-min ticks */}
+          {halfTicks.map(h => (
+            <div key={h} style={{ position:"absolute", left:toLeft(h), bottom:0, width:"1px", height:4, background:"rgba(157,178,188,0.18)" }} />
+          ))}
+        </div>
+      </div>
+
+      {/* ── Rows ── */}
+      {rows.map((row, ri) => {
+        const rb = blocks.filter(b => b.rowId === row.id);
+        const junctions = new Map();
+        rb.forEach(b => {
+          if (b.type !== "deadhead") {
+            if (!junctions.has(b.start)) junctions.set(b.start, b.startStopCode);
+            if (!junctions.has(b.end))   junctions.set(b.end,   b.endStopCode);
+          }
+        });
+        return (
+          <div key={row.id} style={{ display:"flex", height:rowHeight, background: ri % 2 ? "rgba(157,178,188,0.02)" : "transparent", borderBottom:"1px solid var(--gs-line-row)" }}>
+            {/* Label panel */}
+            <div style={{ width:labelWidth, flex:"none", borderRight:"1px solid var(--gs-line-row)", padding:"0 14px 0 16px", display:"flex", flexDirection:"column", justifyContent:"center", gap:"3px" }}>
+              <div style={{ fontSize:"13px", fontWeight:700, color:"var(--gs-text-primary)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{row.label}</div>
+              {row.sublabel && <div style={{ fontSize:"11px", color:"var(--gs-text-muted)", overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{row.sublabel}</div>}
+            </div>
+
+            {/* Track */}
+            <div style={{ flex:1, position:"relative", overflow:"hidden" }}>
+              {/* Hour gridlines */}
+              {ticks.map(h => <div key={h} style={{ position:"absolute", left:toLeft(h), top:0, bottom:0, width:"1px", background:"var(--gs-chart-grid)" }} />)}
+
+              {/* Blocks */}
+              {rb.map((b, bi) => {
+                const isDH = b.type === "deadhead";
+                const left = toPct(b.start);
+                const w    = toPct(b.end) - toPct(b.start);
+                const color = b.color || "var(--gs-gantt-block)";
+                const dir   = b.direction === "left" ? "left" : "right";
+                const gap   = w < 3 ? 1 : 2;
+                const pos   = { position:"absolute", left:`calc(${left}% + ${gap}px)`, width:`calc(${w}% - ${gap*2}px)`, top:`${TRACK_TOP}px`, bottom:`${BLOCK_BOTTOM}px` };
+                const ev    = {
+                  onMouseEnter: e => setTip({ b, isDH, ex:e.clientX, ey:e.clientY }),
+                  onMouseMove:  e => setTip(t => t ? { ...t, ex:e.clientX, ey:e.clientY } : null),
+                  onMouseLeave: () => setTip(null),
+                };
+
+                if (isDH) {
+                  // Real suite: deadhead = plain outlined rect — border color matches adjacent service blocks
+                  const dhColor = b.color || "var(--gs-gantt-block)";
+                  return (
+                    <div key={bi} {...ev} style={{ ...pos, border:`1.5px solid ${dhColor}`, borderRadius:"2px", opacity:0.5, display:"flex", alignItems:"center", justifyContent:"center", overflow:"hidden", cursor:"default" }}>
+                    </div>
+                  );
+                }
+
+                // Service block — arrow flange
+                return (
+                  <div key={bi} {...ev} style={{ ...pos, background:color, clipPath:arrowPath(dir), display:"flex", alignItems:"center", paddingLeft: dir==="left" ? `${AW+8}px` : "9px", paddingRight: dir==="right" ? `${AW+8}px` : "9px", overflow:"hidden", cursor:"default" }}>
+                    <span style={{ fontSize:"12px", fontWeight:800, color:"var(--gs-gantt-block-text)", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>{b.lineCode || b.label}</span>
+                  </div>
+                );
+              })}
+
+              {/* Junction labels: time + stopCode below track */}
+              {[...junctions.entries()].map(([t, stopCode]) => {
+                const pct = toPct(t);
+                return (
+                  <div key={`jct-${t}`} style={{ position:"absolute", left:`${pct}%`, top:`${LABEL_TOP}px`, transform:"translateX(-50%)", display:"flex", flexDirection:"column", alignItems:"center", gap:"1px", pointerEvents:"none", zIndex:3 }}>
+                    <span style={{ fontSize:"9px", fontWeight:600, color:"var(--gs-text-muted)", fontVariantNumeric:"tabular-nums", whiteSpace:"nowrap", lineHeight:1.2 }}>{fmt(t)}</span>
+                    {stopCode && <span style={{ fontSize:"9px", color:"rgba(157,178,188,0.45)", whiteSpace:"nowrap", lineHeight:1.2 }}>{stopCode}</span>}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+
+      {/* Tooltip */}
+      {tip && (
+        <div style={{ position:"fixed", left:tip.ex+14, top:tip.ey-44, zIndex:100, pointerEvents:"none", background:"var(--gs-tooltip-bg)", border:"1px solid var(--gs-tooltip-border)", borderRadius:"var(--gs-tooltip-radius)", padding:"8px 12px", boxShadow:"var(--gs-tooltip-shadow)" }}>
+          <div style={{ fontSize:"13px", fontWeight:700, color: tip.isDH ? "rgba(109,255,231,0.8)" : "var(--gs-text-primary)" }}>{tip.isDH ? (tip.b.label || L.deadheadTitle) : (tip.b.label || tip.b.lineCode)}</div>
+          <div style={{ fontSize:"11px", color:"var(--gs-text-muted)", marginTop:"3px" }}>{fmt(tip.b.start)} – {fmt(tip.b.end)}</div>
+          {(tip.b.startStopCode || tip.b.endStopCode) && <div style={{ fontSize:"10px", color:"rgba(157,178,188,0.6)", marginTop:"2px" }}>{[tip.b.startStopCode, tip.b.endStopCode].filter(Boolean).join(" → ")}</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ── Demo data ── */
+const GANTT_ROWS = [
+{ id: "v1", label: "Veh_1", sublabel: "Emasivo · CH131" },
+{ id: "v2", label: "Veh_2", sublabel: "Emasivo · CH131" },
+{ id: "v3", label: "Veh_5", sublabel: "Emasivo · CH131" },
+{ id: "v4", label: "Veh_7", sublabel: "Emasivo · CH131" }];
+
+const GANTT_BLOCKS = [
+// Veh_1 — 100 ida/vuelta + 200 ida/vuelta
+{ rowId: "v1", start: 5.00, end: 5.40, type: "deadhead", lineCode: "100", endStopCode: "2873" },
+{ rowId: "v1", start: 5.40, end: 7.05, direction: "right", lineCode: "100", startStopCode: "2873", endStopCode: "2696" },
+{ rowId: "v1", start: 7.05, end: 7.40, type: "deadhead", lineCode: "100", startStopCode: "2696", endStopCode: "2696" },
+{ rowId: "v1", start: 7.40, end: 8.90, direction: "left", lineCode: "100", startStopCode: "2696", endStopCode: "2873" },
+{ rowId: "v1", start: 8.90, end: 9.20, type: "deadhead", lineCode: "200", startStopCode: "2873", endStopCode: "3109" },
+{ rowId: "v1", start: 9.20, end: 10.75, direction: "right", lineCode: "200", startStopCode: "3109", endStopCode: "1842" },
+{ rowId: "v1", start: 10.75, end: 11.05, type: "deadhead", lineCode: "200", startStopCode: "1842", endStopCode: "1842" },
+{ rowId: "v1", start: 11.05, end: 12.20, direction: "left", lineCode: "200", startStopCode: "1842", endStopCode: "3109" },
+// Veh_2 — M45 × 3
+{ rowId: "v2", start: 5.46, end: 7.10, direction: "right", lineCode: "M45", startStopCode: "4521", endStopCode: "3867" },
+{ rowId: "v2", start: 7.10, end: 7.55, type: "deadhead", lineCode: "M45", startStopCode: "3867", endStopCode: "3867" },
+{ rowId: "v2", start: 7.55, end: 9.05, direction: "left", lineCode: "M45", startStopCode: "3867", endStopCode: "4521" },
+{ rowId: "v2", start: 9.05, end: 9.45, type: "deadhead", lineCode: "M45", startStopCode: "4521", endStopCode: "4521" },
+{ rowId: "v2", start: 9.45, end: 10.90, direction: "right", lineCode: "M45", startStopCode: "4521", endStopCode: "3867" },
+// Veh_5 — M45 × 3
+{ rowId: "v3", start: 5.77, end: 7.20, direction: "right", lineCode: "M45", startStopCode: "4521", endStopCode: "3867" },
+{ rowId: "v3", start: 7.20, end: 7.60, type: "deadhead", lineCode: "M45", startStopCode: "3867", endStopCode: "3867" },
+{ rowId: "v3", start: 7.60, end: 9.10, direction: "left", lineCode: "M45", startStopCode: "3867", endStopCode: "4521" },
+{ rowId: "v3", start: 9.10, end: 9.50, type: "deadhead", lineCode: "M45", startStopCode: "4521", endStopCode: "4521" },
+{ rowId: "v3", start: 9.50, end: 11.00, direction: "right", lineCode: "M45", startStopCode: "4521", endStopCode: "3867" },
+// Veh_7 — 100 color alternativo
+{ rowId: "v4", start: 6.08, end: 7.60, direction: "right", lineCode: "100", color: "var(--gs-gantt-block-alt)", startStopCode: "2873", endStopCode: "2696" },
+{ rowId: "v4", start: 7.60, end: 7.92, type: "deadhead", lineCode: "100", color: "var(--gs-gantt-block-alt)", startStopCode: "2696", endStopCode: "2696" },
+{ rowId: "v4", start: 7.92, end: 9.55, direction: "left", lineCode: "100", color: "var(--gs-gantt-block-alt)", startStopCode: "2696", endStopCode: "2873" }];
+
+
+const LINE_DATA = [
+{ label: "L4_R1", data: [{ x: 6, y: 24 }, { x: 7, y: 38 }, { x: 8, y: 42 }, { x: 9, y: 36 }, { x: 10, y: 28 }, { x: 11, y: 22 }, { x: 12, y: 19 }] },
+{ label: "L7_R3", data: [{ x: 6, y: 18 }, { x: 7, y: 29 }, { x: 8, y: 34 }, { x: 9, y: 31 }, { x: 10, y: 24 }, { x: 11, y: 18 }, { x: 12, y: 14 }] }];
+
+const BAR_DATA = [
+{ label: "L4_R1", value: 24 }, { label: "L7_R3", value: 18 },
+{ label: "L2_R5", value: 30 }, { label: "L9_R1", value: 12 }];
+
+const DONUT_DATA = [
+{ label: "Publicado", value: 68 }, { label: "Solution Ready", value: 21 },
+{ label: "Pendiente", value: 7 }, { label: "Calculando", value: 4 }];
+
+const SPARKLINES = [[12, 18, 14, 22, 19, 28, 31], [38, 42, 35, 40, 44, 39, 48], [8, 6, 9, 5, 7, 10, 8]];
+
+function Demo() {
+  return (
+    <div>
+      <div><div className="sec">KPI Stat</div>
+        <KPIStat stats={[
+        { value: 43, label: "Vehicles", clickable: true },
+        { value: "7648", unit: "KM", label: "Commercial KM" },
+        { value: "79%", label: "Commercial %" },
+        { value: "527", unit: "h", label: "Operating Time" },
+        { value: 93, label: "Drivers", clickable: true }]
+        } />
+      </div>
+      <div><div className="sec">Gantt — Vehicle Scheduling</div>
+        <div style={{ background: "var(--gs-bg-card)", border: "1px solid var(--gs-line-card)", borderRadius: "4px", overflow: "hidden" }}>
+          <GanttChart rows={GANTT_ROWS} blocks={GANTT_BLOCKS} timeStart={5} timeEnd={13} />
+        </div>
+      </div>
+      <div className="row">
+        <div style={{ flex: 1 }}><div className="sec">Line — Fleet por hora</div>
+          <LineChart series={LINE_DATA} width={308} height={200} area xFormatter={(v) => `${v}h`} />
+        </div>
+        <div style={{ flex: 1 }}><div className="sec">Bar — Vehículos por línea</div>
+          <BarChart data={BAR_DATA} width={308} height={200} />
+        </div>
+      </div>
+      <div className="row" style={{ alignItems: "center" }}>
+        <div><div className="sec">Donut — Estado de escenarios</div>
+          <DonutChart data={DONUT_DATA} size={200} centerLabel="100" centerSub="escenarios" />
+        </div>
+        <div style={{ flex: 1 }}><div className="sec">Sparkline — Tendencia inline</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            {SPARKLINES.map((d, i) =>
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <span style={{ fontSize: "13px", color: "var(--gs-text-muted)", width: "48px" }}>L{i + 4}_R1</span>
+                <Sparkline data={d} width={120} height={28} color={["var(--gs-chart-1)", "var(--gs-chart-2)", "var(--gs-chart-3)"][i]} />
+                <span style={{ fontSize: "13px", fontWeight: 700, color: "var(--gs-text-primary)" }}>{d[d.length - 1]}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      <div><div className="sec">ProcessFlow — Ciclo de publicación</div>
+        <ProcessFlow width={644} height={120} steps={[
+        { id: 1, label: "Configuración", status: "ok" },
+        { id: 2, label: "Cálculo", sublabel: "Solver", status: "ok" },
+        { id: 3, label: "Validación", sublabel: "En proceso", status: "warn" },
+        { id: 4, label: "Publicación", status: "muted" }]
+        } />
+      </div>
+      <div><div className="sec">HierarchyTree — Módulos goalbus</div>
+        <HierarchyTree nodeW={108} nodeH={40} hGap={16} vGap={48} root={{
+          id: "root", label: "goalbus",
+          children: [
+          { id: "plan", label: "Planificación", children: [{ id: "net", label: "Red" }, { id: "dem", label: "Demanda" }] },
+          { id: "prog", label: "Programación", children: [{ id: "hor", label: "Horarios" }, { id: "tur", label: "Turnos" }] },
+          { id: "ops", label: "Operación", children: [{ id: "sup", label: "Supervisión" }] }]
+
+        }} />
+      </div>
+      <div><div className="sec">Heatmap — Ocupación por franja y día</div>
+        <Heatmap width={644} height={160}
+        xLabels={["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]}
+        yLabels={["06–09", "09–12", "12–15", "15–18", "18–21"]}
+        data={[[38, 42, 40, 44, 46, 18, 8], [28, 32, 30, 34, 36, 14, 6], [18, 22, 20, 24, 26, 10, 4], [32, 36, 34, 38, 40, 16, 7], [42, 48, 44, 50, 52, 22, 10]]} />
+        
+      </div>
+    </div>);
+
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body>
+</html>

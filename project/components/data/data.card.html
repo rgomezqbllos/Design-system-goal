@@ -1,0 +1,38 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Data — DataTable, LineBadge, StatusDot" subtitle="goalbus data grid with line badges and status indicators" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  html, body { margin: 0; background: var(--gs-bg-deep); font-family: var(--gs-font); }
+  #root { padding: 22px 24px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const { DataTable, LineBadge, StatusDot } = window.GoalsystemsDesignSystem_5f544d;
+  const columns = [
+    { key: "linea", label: "Línea", render: (v) => <LineBadge>{v}</LineBadge> },
+    { key: "ruta", label: "Ruta" },
+    { key: "salida", label: "Salida", align: "right" },
+    { key: "vehiculos", label: "Vehículos", align: "right" },
+    { key: "estado", label: "Estado", render: (v) => <StatusDot tone={v.tone} label={v.label} /> },
+  ];
+  const rows = [
+    { id: 1, linea: "L4_R1", ruta: "Portal Norte → Centro", salida: "06:12", vehiculos: 24, estado: { tone: "ok", label: "Publicado" } },
+    { id: 2, linea: "L7_R3", ruta: "Suba → Calle 100", salida: "06:18", vehiculos: 18, estado: { tone: "warn", label: "Conflicto" } },
+    { id: 3, linea: "L2_R5", ruta: "Usme → Av. Caracas", salida: "06:25", vehiculos: 30, estado: { tone: "ok", label: "Publicado" } },
+    { id: 4, linea: "L9_R1", ruta: "Dorado → Aeropuerto", salida: "06:30", vehiculos: 12, estado: { tone: "error", label: "Fuera de rango" } },
+  ];
+  ReactDOM.createRoot(document.getElementById("root")).render(
+    <DataTable columns={columns} rows={rows} selectedColumn="salida" />
+  );
+</script>
+</body>
+</html>

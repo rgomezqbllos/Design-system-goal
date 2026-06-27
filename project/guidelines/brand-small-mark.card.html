@@ -1,0 +1,34 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="Small mark — secondary signature" subtitle="The 'g' + dot symbol for favicon, avatar, splash, footers, corners — never the principal logo" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; font-family: var(--gs-font); }
+  .wrap { display:flex; height: 200px; }
+  .half { flex:1; display:flex; align-items:center; justify-content:center; gap:32px; position:relative; }
+  .dark { background: #00001B; }
+  .light { background: #f3f7f8; }
+  .half img { height: 52px; width:auto; }
+  .chip { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .chip .sm { height: 30px; }
+  .cap { position:absolute; bottom:12px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; }
+  .tag { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--gs-text-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="half dark">
+    <img src="../assets/goal-small-white.svg" alt="símbolo" />
+    <div class="chip"><img class="sm" src="../assets/goal-small-white.svg" alt="" /><span class="tag">favicon · footer</span></div>
+    <span class="cap" style="color:#9db2bc">White · fondos oscuros</span>
+  </div>
+  <div class="half light">
+    <img src="../assets/goal-small-anthracite.svg" alt="símbolo" />
+    <div class="chip"><img class="sm" src="../assets/goal-small-anthracite.svg" alt="" /><span class="tag" style="color:#1C2341">avatar · esquina</span></div>
+    <span class="cap" style="color:#1C2341">Anthracite · fondos claros</span>
+  </div>
+</div>
+</body>
+</html>

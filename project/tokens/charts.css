@@ -1,0 +1,39 @@
+/* goalsystems — Data visualization tokens
+ * Series colors extend the closed brand palette for multi-series charts only.
+ * The Gantt chart uses the brand teal exclusively (mono-teal per piece rule).
+ * See readme.md — Data Visualizations section. */
+
+:root {
+  /* ─── Multi-series palette — 5 coordinated tones, dark-bg optimized ─── */
+  --gs-chart-1: #6DFFE7;    /* teal bright — 1st series, primary */
+  --gs-chart-2: #60C6FF;    /* sky blue */
+  --gs-chart-3: #A78BFA;    /* soft violet */
+  --gs-chart-4: #34D399;    /* mint green */
+  --gs-chart-5: #FB7185;    /* rose — 5th series only */
+
+  /* ─── Chart structural ─── */
+  --gs-chart-bg:           transparent;
+  --gs-chart-grid:         rgba(157,178,188,0.10);   /* subtle horizontal/vertical gridlines */
+  --gs-chart-axis:         rgba(157,178,188,0.25);   /* axis base line */
+  --gs-chart-label:        #9db2bc;                  /* axis tick labels */
+  --gs-chart-label-sm:     11px;
+
+  /* ─── Tooltip ─── */
+  --gs-tooltip-bg:         #0C102C;
+  --gs-tooltip-border:     rgba(157,178,188,0.20);
+  --gs-tooltip-shadow:     0 8px 24px rgba(0,0,0,0.55);
+  --gs-tooltip-radius:     4px;
+
+  /* ─── Gantt (vehicle / driver scheduling) ─── */
+  --gs-gantt-block:        #6DFFE7;      /* service block fill — bright teal */
+  --gs-gantt-block-alt:    #29CBB5;      /* secondary route variant / 2nd line */
+  --gs-gantt-block-text:   #00001B;      /* text inside teal blocks */
+  --gs-gantt-row-h:        64px;
+  --gs-gantt-header-h:     40px;
+  --gs-gantt-label-w:      180px;
+
+  /* ─── KPI stat strip ─── */
+  --gs-kpi-value-size:     34px;
+  --gs-kpi-label-size:     12px;
+  --gs-kpi-icon-color:     var(--gs-accent-bright);
+}

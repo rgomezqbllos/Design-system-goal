@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Gantt block tokens" subtitle="Teal blocks for vehicle and driver scheduling — mono-teal per brand rules" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; background: var(--gs-bg-deep); font-family: var(--gs-font); }
+  .wrap { display: flex; gap: 14px; padding: 22px 24px; }
+  .sw { flex: 1; border-radius: 6px; border: 1px solid var(--gs-line-card); overflow: hidden; }
+  .chip { height: 56px; display: flex; align-items: center; }
+  /* flecha derecha → ida */
+  .chip-r { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding: 0 22px 0 14px; }
+  /* flecha izquierda ← vuelta */
+  .chip-l { clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); padding: 0 14px 0 22px; }
+  .inner { font-size: 11px; font-weight: 700; color: var(--gs-gantt-block-text); text-transform: uppercase; letter-spacing: 1px; }
+  .meta { padding: 10px 12px; }
+  .name { color: var(--gs-text-primary); font-size: 12px; font-weight: 700; }
+  .hex { color: var(--gs-text-muted); font-size: 11px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sw"><div class="chip chip-r" style="background:var(--gs-gantt-block)"><span class="inner">CH131 B50 →</span></div><div class="meta"><div class="name">gantt-block · ida →</div><div class="hex">#6DFFE7 — primary route block</div></div></div>
+  <div class="sw"><div class="chip chip-l" style="background:var(--gs-gantt-block-alt)"><span class="inner">← CH131 B80</span></div><div class="meta"><div class="name">gantt-block-alt · vuelta ←</div><div class="hex">#29CBB5 — secondary route variant</div></div></div>
+  <div class="sw" style="flex:0.6"><div class="chip" style="background:var(--gs-bg-deep);border:1px dashed var(--gs-line-card)"></div><div class="meta"><div class="name">gap / rest</div><div class="hex">transparent — vehicle at rest</div></div></div>
+</div>
+</body>
+</html>

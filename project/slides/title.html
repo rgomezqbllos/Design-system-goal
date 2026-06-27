@@ -1,0 +1,31 @@
+<!-- @dsCard group="Slides" viewport="1920x1080" name="Title / Demo Day cover" subtitle="Gradient cover with network map, badge, hero title and event details" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>goalsystems · Title / Demo Day cover</title>
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; background: #00001B; overflow: hidden; }
+  #fit { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transform-origin: center center; }
+</style>
+</head>
+<body>
+<div id="fit"><div id="root"></div></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../_ds_bundle.js"></script>
+<script type="text/babel" src="../ui_kits/goalbus-app/icons.jsx"></script>
+<script type="text/babel" src="slides.jsx"></script>
+<script type="text/babel">
+  const Slide = window.GBSlides.TitleSlide;
+  ReactDOM.createRoot(document.getElementById("root")).render(<Slide logoSrc="../assets/goal-logo-white.png" demodaySrc="../assets/demoday-anthracite.svg" />);
+  function fit() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    document.getElementById("fit").style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>

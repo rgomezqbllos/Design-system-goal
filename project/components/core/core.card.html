@@ -1,0 +1,48 @@
+<!-- @dsCard group="Components" viewport="700x240" name="Core — Button, Badge, Eyebrow, Card" subtitle="Primary primitives: CTA buttons, pills, kicker labels, surface cards" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  html, body { margin: 0; background: var(--gs-bg-deep); font-family: var(--gs-font); }
+  #root { padding: 28px 32px; display: flex; flex-direction: column; gap: 22px; }
+  .row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const { Button, Badge, Eyebrow, Card } = window.GoalsystemsDesignSystem_5f544d;
+  function Demo() {
+    return (
+      <>
+        <div className="row">
+          <Button variant="primary">Ver la demo</Button>
+          <Button variant="outline">Más info</Button>
+          <Button variant="ghost" size="sm">Descartar</Button>
+          <Button variant="primary" disabled>Publicar</Button>
+        </div>
+        <div className="row">
+          <Badge>Demo Day</Badge>
+          <Badge tone="ok" dot={false}>Publicado</Badge>
+          <Badge tone="warn">Conflicto</Badge>
+          <Badge tone="error">Fuera de rango</Badge>
+        </div>
+        <div className="row">
+          <Card padding="14px 18px">
+            <Eyebrow>Te invitamos a la demo</Eyebrow>
+            <div style={{ color: "var(--gs-text-primary)", fontWeight: 700, fontSize: "22px", letterSpacing: "-0.5px", marginTop: "6px" }}>Línea 4 · Ruta R1</div>
+          </Card>
+        </div>
+      </>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!-- @dsCard group="Spacing" viewport="700x280" name="Marketing layout — in use" subtitle="1080×1080 stack: logo → eyebrow → hero → body → spacer → details → footer" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; background: var(--gs-bg-deep); font-family: var(--gs-font); }
+  .wrap { padding: 22px 26px; display:flex; flex-direction:column; gap: 6px; }
+  .b { border-radius: 4px; padding: 8px 12px; font-size: 12px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+  .b .v { font-weight:400; opacity:0.8; }
+  .logo { background: rgba(109,255,231,0.10); color:#6DFFE7; }
+  .eye  { background: rgba(41,203,181,0.08); color:#6DFFE7; }
+  .hero { background: rgba(243,247,248,0.08); color:#f3f7f8; }
+  .body { background: rgba(157,178,188,0.10); color:#9db2bc; }
+  .spc  { background: transparent; border:1px dashed var(--gs-line-vert); color:#9db2bc; }
+  .det  { background: rgba(41,203,181,0.10); color:#6DFFE7; }
+  .foot { background: rgba(157,178,188,0.08); color:#9db2bc; border-top: 1px solid var(--gs-line-soft); border-radius:0; margin-top:6px; padding-top:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="b logo">Logo <span class="v">56px alto · top-left</span></div>
+  <div class="b eye">Eyebrow <span class="v">margin-top 56px</span></div>
+  <div class="b hero">Título hero <span class="v">margin-top 14px</span></div>
+  <div class="b body">Descripción <span class="v">margin-top 20px · max-w 680px</span></div>
+  <div class="b spc">Spacer fijo <span class="v">60px · flex-none</span></div>
+  <div class="b det">Detalles de ruta <span class="v">gap 28px</span></div>
+  <div class="b foot">Footer <span class="v">margin-top auto · padding-top 28px</span></div>
+</div>
+</body>
+</html>

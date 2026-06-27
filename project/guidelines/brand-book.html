@@ -1,0 +1,875 @@
+<!-- @dsCard group="Brand" viewport="1080x720" name="Brand Book — Guía de identidad" subtitle="Documento maestro imprimible. Abre directamente y usa Cmd/Ctrl+P para exportar como PDF." -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>goalsystems — Brand Book v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --deep: #00001B; --mid: #1C2341; --card: #0C102C; --app: #0A0D1F;
+  --bright: #6DFFE7; --base: #29CBB5;
+  --tp: #F3F7F8; --tm: #9DB2BC;
+  --ok: #29CBB5; --warn: #F59E0B; --err: #EF4444;
+  --lc: rgba(157,178,188,0.12);
+  --grad: radial-gradient(120% 90% at 88% 8%, rgba(41,203,181,.22) 0%, rgba(28,35,65,.50) 35%, rgba(0,0,27,0) 65%),
+          radial-gradient(80% 60% at 15% 100%, rgba(28,35,65,.35) 0%, rgba(0,0,27,0) 55%),
+          linear-gradient(150deg, #1C2341 0%, #00001B 100%);
+  --font: "Montserrat", system-ui, sans-serif;
+}
+html { background: var(--deep); color: var(--tp); font-family: var(--font); }
+body { max-width: 1080px; margin: 0 auto; }
+
+/* Print */
+@media print {
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  .no-print { display: none !important; }
+  .page { break-inside: avoid; }
+}
+
+/* Utility */
+.eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--bright); }
+.teal { color: var(--bright); }
+.muted { color: var(--tm); }
+.page { padding: 64px 80px; border-bottom: 1px solid var(--lc); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--tm); margin-bottom: 14px; }
+
+/* Print button */
+.print-btn {
+  position: fixed; top: 24px; right: 24px; z-index: 99;
+  background: var(--base); color: var(--deep);
+  font-family: var(--font); font-size: 13px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  border: none; border-radius: 4px; padding: 10px 22px;
+  cursor: pointer;
+}
+
+/* ── Cover ── */
+.cover {
+  min-height: 100vh; padding: 80px;
+  background-color: var(--deep); background-image: var(--grad);
+  display: flex; flex-direction: column; position: relative; overflow: hidden;
+}
+.network-map { position: absolute; top: -60px; right: -40px; opacity: .5; }
+.cover-body { margin-top: auto; }
+.cover h1 { font-size: 88px; font-weight: 700; letter-spacing: -3px; line-height: .98; margin-top: 32px; }
+.cover p { font-size: 22px; color: var(--tm); margin-top: 20px; max-width: 560px; line-height: 1.45; }
+.cover-meta { margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(157,178,188,.18); display: flex; gap: 48px; }
+.cover-meta-item { font-size: 13px; }
+.cover-meta-item .k { color: var(--bright); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; margin-bottom: 4px; }
+.cover-meta-item .v { color: var(--tp); }
+
+/* ── Logo section ── */
+.logo-lockup { border-radius: 4px; border: 1px solid var(--lc); overflow: hidden; }
+.logo-lockup-dark { background: var(--deep); padding: 28px 32px; display: flex; align-items: center; justify-content: center; }
+.logo-lockup-light { background: #f3f7f8; padding: 28px 32px; display: flex; align-items: center; justify-content: center; }
+.logo-lockup-meta { background: var(--card); padding: 16px 20px; border-top: 1px solid var(--lc); }
+.logo-lockup-meta .name { font-size: 13px; font-weight: 700; color: var(--tp); }
+.logo-lockup-meta .desc { font-size: 12px; color: var(--tm); margin-top: 3px; line-height: 1.4; }
+
+/* ── Color swatches ── */
+.swatch { border-radius: 4px; border: 1px solid var(--lc); overflow: hidden; }
+.swatch-chip { height: 72px; }
+.swatch-meta { padding: 12px; background: var(--card); }
+.swatch-name { font-size: 12px; font-weight: 700; color: var(--tp); }
+.swatch-hex { font-size: 11px; color: var(--tm); margin-top: 3px; font-variant-numeric: tabular-nums; font-family: monospace; }
+.swatch-use { font-size: 11px; color: var(--tm); margin-top: 4px; line-height: 1.35; }
+
+/* ── Type specimens ── */
+.type-row { display: flex; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--lc); }
+.type-row:last-child { border-bottom: none; }
+.type-spec { width: 180px; flex: none; display: flex; flex-direction: column; gap: 2px; }
+.type-spec .sz { font-size: 11px; color: var(--bright); font-weight: 700; }
+.type-spec .det { font-size: 11px; color: var(--tm); }
+.type-sample { flex: 1; }
+
+/* ── Component specs ── */
+.comp-row { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--lc); }
+.comp-row:last-child { border-bottom: none; }
+.comp-preview { width: 220px; flex: none; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.comp-spec { flex: 1; font-size: 13px; color: var(--tm); line-height: 1.6; }
+.comp-spec strong { color: var(--tp); }
+
+/* Inline component previews */
+.btn-primary { background: var(--base); color: var(--deep); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 10px 22px; border-radius: 4px; border: none; display: inline-block; }
+.btn-outline  { background: transparent; color: var(--base); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 9px 18px; border-radius: 4px; border: 1px solid var(--base); display: inline-block; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--base); background: rgba(41,203,181,.10); color: var(--bright); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.badge-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--bright); }
+.line-badge { background: var(--base); color: var(--deep); font-size: 12px; font-weight: 700; letter-spacing: .5px; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+.status-dot { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--tp); }
+.dot { width: 8px; height: 8px; border-radius: 999px; flex: none; }
+
+/* ── Chart palette ── */
+.chart-series { display: flex; gap: 10px; flex-wrap: wrap; }
+.series-chip { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--card); border-radius: 4px; border: 1px solid var(--lc); }
+.series-dot { width: 12px; height: 12px; border-radius: 999px; flex: none; }
+.series-name { font-size: 12px; font-weight: 700; color: var(--tp); }
+.series-hex { font-size: 11px; color: var(--tm); font-family: monospace; }
+
+/* ── Gantt mini preview ── */
+.gantt-preview { background: var(--card); border-radius: 4px; border: 1px solid var(--lc); overflow: hidden; }
+.gantt-header { height: 36px; background: var(--card); border-bottom: 1px solid rgba(157,178,188,.08); display: flex; }
+.gantt-label-col { width: 120px; flex: none; border-right: 1px solid rgba(157,178,188,.08); display: flex; align-items: center; padding: 0 12px; }
+.gantt-label-col span { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--tm); }
+.gantt-time-header { flex: 1; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; }
+.gantt-time-header span { font-size: 10px; color: var(--tm); font-variant-numeric: tabular-nums; }
+.gantt-row { height: 52px; display: flex; border-bottom: 1px solid rgba(157,178,188,.05); }
+.gantt-row-label { width: 120px; flex: none; border-right: 1px solid rgba(157,178,188,.08); display: flex; flex-direction: column; justify-content: center; padding: 0 12px; }
+.gantt-row-label .vname { font-size: 12px; font-weight: 700; color: var(--tp); }
+.gantt-row-label .vsub { font-size: 10px; color: var(--tm); }
+.gantt-track { flex: 1; position: relative; }
+.gantt-block { position: absolute; top: 8px; bottom: 8px; display: flex; align-items: center; }
+.gantt-block span { font-size: 10px; font-weight: 700; color: var(--deep); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* flecha derecha → ida */
+.gantt-r { clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%); padding: 0 18px 0 8px; }
+/* flecha izquierda ← vuelta */
+.gantt-l { clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 50%); padding: 0 8px 0 18px; }
+
+/* ── Product architecture ── */
+.prod-top { background: var(--card); border: 1.5px solid var(--bright); border-radius: 6px; padding: 22px 28px; display: flex; align-items: center; gap: 32px; margin-bottom: 12px; }
+.prod-top-name { font-size: 40px; font-weight: 700; letter-spacing: -1.5px; color: var(--tp); line-height: 1; }
+.prod-top-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--bright); margin-bottom: 6px; }
+.prod-divider { display: flex; align-items: flex-start; justify-content: center; gap: 0; margin-bottom: 12px; }
+.prod-divider-line { width: 1px; height: 28px; background: rgba(109,255,231,.35); }
+.prod-divider-split { display: flex; gap: 0; align-items: flex-start; width: 50%; }
+.exploit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.exploit-card { background: var(--card); border-radius: 4px; border: 1px solid var(--lc); overflow: hidden; }
+.exploit-head { padding: 16px 20px 14px; border-bottom: 1px solid var(--lc); }
+.exploit-type { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--bright); margin-bottom: 5px; }
+.exploit-name { font-size: 20px; font-weight: 700; letter-spacing: -.5px; color: var(--tp); }
+.exploit-sub { font-size: 12px; color: var(--tm); margin-top: 3px; }
+.module-list { padding: 6px 0; }
+.mod-row { display: flex; align-items: flex-start; gap: 12px; padding: 9px 20px; border-bottom: 1px solid rgba(157,178,188,.05); }
+.mod-row:last-child { border-bottom: none; }
+.mod-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--base); flex: none; margin-top: 5px; }
+.mod-dot-bright { background: var(--bright); }
+.mod-name { font-size: 13px; font-weight: 700; color: var(--tp); line-height: 1.3; }
+.mod-desc { font-size: 11px; color: var(--tm); margin-top: 2px; line-height: 1.4; }
+.mod-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.mod-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 3px 8px; border-radius: 3px; border: 1px solid rgba(41,203,181,.4); color: var(--base); background: rgba(41,203,181,.06); }
+.mod-subs { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+.mod-sub { font-size: 11px; color: var(--tm); display: flex; align-items: center; gap: 6px; }
+.mod-sub-arrow { color: var(--base); font-size: 11px; }
+.shared-note { margin-top: 20px; background: rgba(109,255,231,.04); border: 1px solid rgba(109,255,231,.12); border-radius: 4px; padding: 14px 18px; display: flex; align-items: flex-start; gap: 12px; }
+.shared-dot-row { display: flex; align-items: center; gap: 6px; }
+
+/* ── Anti-patterns ── */
+.dont-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.dont-item { border-radius: 4px; border: 1px solid rgba(239,68,68,.3); overflow: hidden; }
+.dont-preview { height: 80px; display: flex; align-items: center; justify-content: center; }
+.dont-label { padding: 10px 14px; background: rgba(239,68,68,.08); }
+.dont-label span { font-size: 12px; color: #EF4444; font-weight: 700; display: block; }
+.dont-label small { font-size: 11px; color: var(--tm); }
+
+/* ── Voice examples ── */
+.voice-example { background: var(--card); border-radius: 4px; border: 1px solid var(--lc); padding: 18px 20px; margin-bottom: 12px; }
+.voice-example .label-ok  { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--ok); margin-bottom: 8px; }
+.voice-example .label-no  { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--err); margin-bottom: 8px; }
+.voice-example p { font-size: 14px; color: var(--tp); line-height: 1.5; }
+
+/* ── Section header ── */
+.section-head { margin-bottom: 36px; }
+.section-head h2 { font-size: 48px; font-weight: 700; letter-spacing: -2px; margin-top: 10px; }
+.section-head h2 span { color: var(--bright); }
+.section-head p { font-size: 16px; color: var(--tm); margin-top: 10px; max-width: 560px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">Exportar PDF</button>
+
+<!-- ══════════════════════════════════════
+     COVER
+══════════════════════════════════════ -->
+<section class="cover page">
+  <!-- Network map SVG (brand identity graphic) -->
+  <svg class="network-map" width="580" height="460" viewBox="0 0 520 420" fill="none" aria-hidden="true">
+    <polyline points="30,150 110,150 220,150 300,150 400,150 490,150" fill="none" stroke="#29CBB5" stroke-width="3.5" stroke-linecap="round"/>
+    <polyline points="300,40 300,100 300,150 300,250 300,370" fill="none" stroke="#29CBB5" stroke-width="3.5" stroke-linecap="round"/>
+    <polyline points="30,100 110,100 220,100 300,100" fill="none" stroke="#29CBB5" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+    <polyline points="300,100 390,100 390,40" fill="none" stroke="#29CBB5" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+    <polyline points="400,150 400,260 490,260" fill="none" stroke="#29CBB5" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+    <polyline points="220,150 220,260 140,260" fill="none" stroke="#29CBB5" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+    <circle cx="110" cy="150" r="5" fill="#0C102C" stroke="#29CBB5" stroke-width="2.5"/>
+    <circle cx="220" cy="150" r="5" fill="#0C102C" stroke="#29CBB5" stroke-width="2.5"/>
+    <circle cx="400" cy="150" r="5" fill="#0C102C" stroke="#29CBB5" stroke-width="2.5"/>
+    <circle cx="300" cy="250" r="5" fill="#0C102C" stroke="#29CBB5" stroke-width="2.5"/>
+    <circle cx="300" cy="100" r="7" fill="#0C102C" stroke="#29CBB5" stroke-width="3"/>
+    <circle cx="300" cy="150" r="9" fill="#0C102C" stroke="#29CBB5" stroke-width="3"/>
+    <circle cx="30"  cy="150" r="7" fill="#6DFFE7"/>
+    <circle cx="300" cy="40"  r="7" fill="#6DFFE7"/>
+    <circle cx="390" cy="40"  r="6" fill="#6DFFE7"/>
+    <circle cx="300" cy="370" r="7" fill="#6DFFE7"/>
+    <circle cx="140" cy="260" r="6" fill="#6DFFE7"/>
+    <circle cx="490" cy="260" r="6" fill="#6DFFE7"/>
+  </svg>
+
+  <img src="../assets/goal-logo-white.png" alt="goalsystems" style="height:52px; width:auto; display:block; align-self:flex-start;" onerror="this.style.display='none'">
+
+  <div class="cover-body">
+    <div class="eyebrow">Sistema de diseño corporativo</div>
+    <h1 style="font-size:88px;font-weight:700;letter-spacing:-3px;line-height:.98;margin-top:24px;">
+      Brand Book<span class="teal">.</span>
+    </h1>
+    <p>Guía de identidad corporativa para goalsystems y su producto goalbus — diseño digital, presentaciones, materiales de cliente y activos multiplataforma.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="k">Versión</div><div class="v">1.0 · Junio 2026</div></div>
+      <div class="cover-meta-item"><div class="k">Idioma principal</div><div class="v">Español (LatAm)</div></div>
+      <div class="cover-meta-item"><div class="k">Fuente de verdad</div><div class="v">Design.md</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PRODUCTO
+══════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">00 — Producto</div>
+    <h2>goalbus<span>.</span></h2>
+    <p>Sistema integral para empresas de transporte público en autobús. Planifica, programa y opera toda la operación desde una única plataforma — dos tipos de explotación, todos los módulos.</p>
+  </div>
+
+  <!-- Top node: goalbus -->
+  <div class="prod-top">
+    <div style="flex:none;">
+      <div class="prod-top-tag">Plataforma integral</div>
+      <div class="prod-top-name">goalbus</div>
+    </div>
+    <div style="flex:1; border-left:1px solid var(--lc); padding-left:28px;">
+      <p style="font-size:14px; color:var(--tm); line-height:1.65; max-width:520px;">
+        Ayuda a empresas de autobuses de cualquier tipo y tamaño a planificar sus redes, programar sus servicios, asignar sus recursos y operar en tiempo real — todo integrado en un solo sistema.
+      </p>
+    </div>
+    <div style="flex:none; text-align:right;">
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--tm); margin-bottom:8px;">Tipos de explotación</div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <span style="font-size:13px; font-weight:700; padding:5px 14px; background:rgba(109,255,231,.1); border:1px solid rgba(109,255,231,.3); border-radius:3px; color:var(--bright);">Urbano</span>
+        <span style="font-size:13px; font-weight:700; padding:5px 14px; background:rgba(41,203,181,.1); border:1px solid rgba(41,203,181,.3); border-radius:3px; color:var(--base);">Larga Distancia</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two exploitation types -->
+  <div class="exploit-grid">
+
+    <!-- ── URBANO ── -->
+    <div class="exploit-card">
+      <div class="exploit-head" style="background:rgba(109,255,231,.05);">
+        <div class="exploit-type">Tipo 01</div>
+        <div class="exploit-name">Urbano</div>
+        <div class="exploit-sub">Redes de servicio regular urbano e interurbano</div>
+      </div>
+      <div class="module-list">
+        <div class="mod-row">
+          <div class="mod-dot mod-dot-bright"></div>
+          <div><div class="mod-name">Planning</div><div class="mod-desc">Red de líneas, paradas, recorridos y frecuencias</div></div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot mod-dot-bright"></div>
+          <div><div class="mod-name">Scheduling</div><div class="mod-desc">Programación de servicios, cuadros de marcha y horarios</div></div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot"></div>
+          <div>
+            <div class="mod-name">Rostering</div>
+            <div class="mod-desc">Asignación de vehículos y conductores a servicios</div>
+          </div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot"></div>
+          <div>
+            <div class="mod-name">Daily Operations</div>
+            <div class="mod-desc">Despacho diario, incidencias y sustituciones</div>
+            <div class="mod-subs">
+              <div class="mod-sub"><span class="mod-sub-arrow">→</span> Vehículos</div>
+              <div class="mod-sub"><span class="mod-sub-arrow">→</span> Conductores</div>
+            </div>
+          </div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot"></div>
+          <div><div class="mod-name">Real Time</div><div class="mod-desc">Monitoreo AVL, alertas y control de operación en vivo</div></div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot"></div>
+          <div><div class="mod-name">Driver App</div><div class="mod-desc">App móvil para el conductor — hoja de ruta y reportes</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LARGA DISTANCIA ── -->
+    <div class="exploit-card">
+      <div class="exploit-head" style="background:rgba(41,203,181,.05);">
+        <div class="exploit-type" style="color:var(--base);">Tipo 02</div>
+        <div class="exploit-name">Larga Distancia</div>
+        <div class="exploit-sub">Corredores interurbanos e interregionales</div>
+      </div>
+      <div class="module-list">
+        <div class="mod-row">
+          <div class="mod-dot mod-dot-bright"></div>
+          <div><div class="mod-name">Planning</div><div class="mod-desc">Red de corredores, terminales y recorridos de larga distancia</div></div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot mod-dot-bright"></div>
+          <div><div class="mod-name">Commercial Offer</div><div class="mod-desc">Tarifas, cupos, gestión de venta y reservas por expedición</div></div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot"></div>
+          <div>
+            <div class="mod-name">Rostering</div>
+            <div class="mod-desc">Tres modalidades de asignación de conductores</div>
+            <div class="mod-tags">
+              <span class="mod-tag">Ciclos</span>
+              <span class="mod-tag" data-comment-anchor="04e041fd0e-span">Libre o Fechada</span>
+            </div>
+          </div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot"></div>
+          <div>
+            <div class="mod-name">Daily Operations</div>
+            <div class="mod-desc">Despacho de expediciones, control de viaje y sustituciones</div>
+            <div class="mod-subs">
+              <div class="mod-sub"><span class="mod-sub-arrow">→</span> Vehículos</div>
+              <div class="mod-sub"><span class="mod-sub-arrow">→</span> Conductores</div>
+            </div>
+          </div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot"></div>
+          <div><div class="mod-name">Real Time</div><div class="mod-desc">Seguimiento de expediciones, posición y alertas en vivo</div></div>
+        </div>
+        <div class="mod-row">
+          <div class="mod-dot"></div>
+          <div><div class="mod-name">Driver App</div><div class="mod-desc">App móvil para el conductor — hoja de ruta y reportes</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Shared modules note -->
+  <div class="shared-note">
+    <div style="flex:none; padding-top:2px;">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--bright);"></div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--bright);margin-bottom:4px;">Módulos compartidos</div>
+      <div style="font-size:13px;color:var(--tm);line-height:1.55;">
+        <strong style="color:var(--tp);">Rostering, Daily Operations, Real Time y Driver App</strong> son módulos presentes en ambos tipos de explotación. Su implementación se adapta al modelo operativo de cada tipo, manteniendo una interfaz y experiencia de usuario unificadas en toda la plataforma goalbus.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MARCA Y LOGOS
+══════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">01 — Marca</div>
+    <h2>Sistema de logos<span>.</span></h2>
+    <p>Tres marcas, cada una con variante oscura y clara. Nunca recrear el wordmark con texto — siempre usar los archivos originales.</p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:28px;">
+    <div>
+      <div class="label">goalsystems — la empresa</div>
+      <div class="logo-lockup">
+        <div class="logo-lockup-dark">
+          <img src="../assets/goal-logo-white.png" alt="goalsystems" style="width:auto; height:44px;" onerror="this.style.display='none'">
+        </div>
+        <div class="logo-lockup-light">
+          <img src="../assets/goal-logo-anthracite.png" alt="goalsystems" style="width:auto; height:44px;" onerror="this.style.display='none'">
+        </div>
+        <div class="logo-lockup-meta">
+          <div class="name">Wordmark completo</div>
+          <div class="desc">Identidad corporativa principal. Portadas, invitaciones, materiales donde el público aún no sabe quién organiza.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">goalbus — el producto</div>
+      <div class="logo-lockup">
+        <div class="logo-lockup-dark">
+          <img src="../assets/goalbus-white.png" alt="goalbus" style="width:auto; height:40px;" onerror="this.style.display='none'">
+        </div>
+        <div class="logo-lockup-light">
+          <img src="../assets/goalbus-anthracite.png" alt="goalbus" style="width:auto; height:40px;" onerror="this.style.display='none'">
+        </div>
+        <div class="logo-lockup-meta">
+          <div class="name">Marca de producto</div>
+          <div class="desc">Siempre imagen, nunca texto. Usar cuando se habla de la herramienta goalbus: cabecera de app, demos, materiales de producto.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">Demo Day — el evento</div>
+      <div class="logo-lockup">
+        <div class="logo-lockup-dark">
+          <img src="../assets/demoday-anthracite.svg" alt="Demo Day" style="width:auto; height:48px;" onerror="this.style.display='none'">
+        </div>
+        <div class="logo-lockup-light">
+          <img src="../assets/demoday-white.svg" alt="Demo Day" style="width:auto; height:48px;" onerror="this.style.display='none'">
+        </div>
+        <div class="logo-lockup-meta">
+          <div class="name">Marca de evento</div>
+          <div class="desc">Siempre como imagen vectorial, nunca como texto ni badge. Lleva halo mint suave alrededor del punto.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="align-items:start;">
+    <div>
+      <div class="label">Símbolo small — firma secundaria</div>
+      <div style="max-width:200px;">
+        <div class="logo-lockup">
+          <div class="logo-lockup-dark" style="height:88px;">
+            <img src="../assets/goal-small-white.svg" alt="g" style="width:auto;height:44px;display:block;" onerror="this.style.display='none'">
+          </div>
+          <div class="logo-lockup-light" style="height:88px;">
+            <img src="../assets/goal-small-anthracite.svg" alt="g" style="width:auto;height:44px;display:block;" onerror="this.style.display='none'">
+          </div>
+          <div class="logo-lockup-meta">
+            <div class="name">goal-small</div>
+            <div class="desc">White · fondos oscuros<br>Anthracite · fondos claros</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--card);border-radius:4px;border:1px solid var(--lc);padding:20px 24px;">
+      <div class="label" style="margin-bottom:12px;">Reglas de uso</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+        <li style="font-size:13px;color:var(--tm);display:flex;gap:8px;"><span style="color:var(--base);">→</span>Altura mínima en cabecera: <strong style="color:var(--tp);">56px</strong></li>
+        <li style="font-size:13px;color:var(--tm);display:flex;gap:8px;"><span style="color:var(--base);">→</span>Altura mínima inline: <strong style="color:var(--tp);">20px</strong></li>
+        <li style="font-size:13px;color:var(--tm);display:flex;gap:8px;"><span style="color:var(--base);">→</span>Nunca distorsionar, rotar ni cambiar proporciones</li>
+        <li style="font-size:13px;color:var(--tm);display:flex;gap:8px;"><span style="color:var(--base);">→</span>Nunca recrear con texto vivo</li>
+        <li style="font-size:13px;color:var(--tm);display:flex;gap:8px;"><span style="color:var(--base);">→</span>White = fondos oscuros · Anthracite = fondos claros</li>
+        <li style="font-size:13px;color:var(--tm);display:flex;gap:8px;"><span style="color:var(--base);">→</span>Small symbol = firma secundaria, nunca logo principal</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Node section -->
+  <div style="margin-top:36px;">
+    <div class="label">Nodo — objeto de animación y mnemónico visual</div>
+    <div class="grid-2" style="align-items:start;gap:24px;">
+      <div style="display:flex;gap:12px;align-items:stretch;">
+        <div class="logo-lockup" style="flex:1;">
+          <div class="logo-lockup-dark" style="height:100px;gap:20px;flex-direction:row;">
+            <img src="../assets/node-white.svg" alt="nodo" style="width:auto;height:52px;display:block;" onerror="this.style.display='none'">
+          </div>
+          <div class="logo-lockup-meta"><div class="name">node-white</div><div class="desc">Fondos oscuros</div></div>
+        </div>
+        <div class="logo-lockup" style="flex:1;">
+          <div class="logo-lockup-light" style="height:100px;gap:20px;flex-direction:row;">
+            <img src="../assets/node-anthracite.svg" alt="nodo" style="width:auto;height:52px;display:block;" onerror="this.style.display='none'">
+          </div>
+          <div class="logo-lockup-meta"><div class="name">node-anthracite</div><div class="desc">Fondos claros</div></div>
+        </div>
+      </div>
+      <div style="background:var(--card);border-radius:4px;border:1px solid var(--lc);padding:20px 24px;display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--bright);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">Objeto de animación</div>
+          <div style="font-size:13px;color:var(--tm);line-height:1.6;">El nodo viaja a lo largo de las líneas del mapa de red, pulsa al detenerse en una parada y aparece/desaparece como transición entre slides o pantallas. Es el actor principal del universo cinético de goalbus.</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--bright);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">Mnemónico visual de marca</div>
+          <div style="font-size:13px;color:var(--tm);line-height:1.6;">El círculo teal con punto interior es inmediatamente reconocible como «parada de tránsito». Usado en solitario activa el universo goalbus sin necesitar wordmark — ideal para favicon, splash screen, loader, watermark en dashboards y sello de cierre en slides internas.</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--bright);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;">Usos permitidos</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:5px;">
+            <li style="font-size:12px;color:var(--tm);"><span style="color:var(--base);">→</span> Favicon y avatar de aplicación</li>
+            <li style="font-size:12px;color:var(--tm);"><span style="color:var(--base);">→</span> Loader / splash animado</li>
+            <li style="font-size:12px;color:var(--tm);"><span style="color:var(--base);">→</span> Bullet de listas en slides y docs</li>
+            <li style="font-size:12px;color:var(--tm);"><span style="color:var(--base);">→</span> Actor en animaciones de transición (viaja por líneas)</li>
+            <li style="font-size:12px;color:var(--tm);"><span style="color:var(--base);">→</span> Watermark / sello de cierre en piezas internas</li>
+            <li style="font-size:12px;color:var(--tm);"><span style="color:var(--base);">→</span> Separador decorativo en documentos largos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     COLORES
+══════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">02 — Colores</div>
+    <h2>Paleta cerrada<span>.</span></h2>
+    <p>Paleta estrictamente cerrada. Un acento por pieza, máximo dos tonos teal. No inventar colores nuevos. Sin fondos blancos.</p>
+  </div>
+
+  <div class="label">Base — superficies oscuras</div>
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="swatch"><div class="swatch-chip" style="background:#00001B;"></div><div class="swatch-meta"><div class="swatch-name">bg-deep</div><div class="swatch-hex">#00001B</div><div class="swatch-use">Base absoluta — toda pieza oscura</div></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#1C2341;"></div><div class="swatch-meta"><div class="swatch-name">bg-mid</div><div class="swatch-hex">#1C2341</div><div class="swatch-use">Segundo plano, gradiente</div></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#0C102C;border:1px solid rgba(157,178,188,.12)"></div><div class="swatch-meta"><div class="swatch-name">bg-card</div><div class="swatch-hex">#0C102C</div><div class="swatch-use">Tarjetas, nodos, floats</div></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#0A0D1F;"></div><div class="swatch-meta"><div class="swatch-name">bg-app</div><div class="swatch-hex">#0A0D1F</div><div class="swatch-use">Canvas de la app goalbus</div></div></div>
+  </div>
+
+  <div class="label">Acento teal — el único acento permitido</div>
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="swatch"><div class="swatch-chip" style="background:#6DFFE7;display:flex;align-items:flex-end;padding:8px 12px;"><span style="font-size:11px;font-weight:700;color:#00001B;text-transform:uppercase;letter-spacing:1px;">Eyebrows · labels</span></div><div class="swatch-meta"><div class="swatch-name">accent-bright</div><div class="swatch-hex">#6DFFE7 · RGB(109,255,231)</div></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#29CBB5;display:flex;align-items:flex-end;padding:8px 12px;"><span style="font-size:11px;font-weight:700;color:#00001B;text-transform:uppercase;letter-spacing:1px;">CTA · líneas · logo</span></div><div class="swatch-meta"><div class="swatch-name">accent-base</div><div class="swatch-hex">#29CBB5 · RGB(41,203,181)</div></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#F3F7F8;"></div><div class="swatch-meta"><div class="swatch-name">text-primary</div><div class="swatch-hex">#F3F7F8</div><div class="swatch-use">Títulos, datos, nombres</div></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#9DB2BC;"></div><div class="swatch-meta"><div class="swatch-name">text-muted</div><div class="swatch-hex">#9DB2BC</div><div class="swatch-use">Cuerpo, subtítulos, metadata</div></div></div>
+  </div>
+
+  <div class="label">Semánticos — UI del producto goalbus</div>
+  <div class="grid-4" style="margin-bottom:24px;">
+    <div class="swatch"><div class="swatch-chip" style="background:#29CBB5;"></div><div class="swatch-meta"><div class="swatch-name">status-ok</div><div class="swatch-hex">#29CBB5</div><div class="swatch-use">Publicado, éxito, en rango</div></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#F59E0B;"></div><div class="swatch-meta"><div class="swatch-name">status-warn</div><div class="swatch-hex">#F59E0B</div><div class="swatch-use">Advertencia, conflicto leve</div></div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#EF4444;"></div><div class="swatch-meta"><div class="swatch-name">status-error</div><div class="swatch-hex">#EF4444</div><div class="swatch-use">Error, conflicto grave</div></div></div>
+    <div class="swatch">
+      <div class="swatch-chip" style="background:var(--grad);"></div>
+      <div class="swatch-meta"><div class="swatch-name">bg-gradient</div><div class="swatch-hex">Halo teal + profundidad navy</div><div class="swatch-use">Portadas, sección slides, invitaciones</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TIPOGRAFÍA
+══════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">03 — Tipografía</div>
+    <h2>Montserrat · 400 &amp; 700<span>.</span></h2>
+    <p>Familia única. Pesos 400 (Regular) y 700 (Bold) únicamente. Nunca 500, 600 ni 800. Tracking negativo en títulos grandes; positivo solo en eyebrows y labels.</p>
+  </div>
+
+  <div class="type-row">
+    <div class="type-spec"><div class="sz">120px · Bold</div><div class="det">tracking −3px · leading 0.98</div><div class="det" style="color:var(--bright);margin-top:3px;">Hero corto</div></div>
+    <div class="type-sample" style="font-size:72px;font-weight:700;letter-spacing:-3px;line-height:.98;">Demo Day<span style="color:var(--bright);">.</span></div>
+  </div>
+  <div class="type-row">
+    <div class="type-spec"><div class="sz">60px · Bold</div><div class="det">tracking −2px · leading 1.05</div><div class="det" style="color:var(--bright);margin-top:3px;">Sección / slide</div></div>
+    <div class="type-sample" style="font-size:48px;font-weight:700;letter-spacing:-2px;">goalbus en vivo<span style="color:var(--bright);">.</span></div>
+  </div>
+  <div class="type-row">
+    <div class="type-spec"><div class="sz">34px · Bold</div><div class="det">tracking 0</div><div class="det" style="color:var(--bright);margin-top:3px;">Dato destacado</div></div>
+    <div class="type-sample" style="font-size:34px;font-weight:700;">Miércoles 22 de julio</div>
+  </div>
+  <div class="type-row">
+    <div class="type-spec"><div class="sz">22px · Regular</div><div class="det">leading 1.4 · max-width 680px</div><div class="det" style="color:var(--bright);margin-top:3px;">Cuerpo / descripción</div></div>
+    <div class="type-sample" style="font-size:19px;font-weight:400;color:var(--tm);line-height:1.4;max-width:480px;">Planificamos, programamos y operamos el transporte público de principio a fin.</div>
+  </div>
+  <div class="type-row">
+    <div class="type-spec"><div class="sz">13–15px · Bold</div><div class="det">tracking +3px · UPPERCASE</div><div class="det" style="color:var(--bright);margin-top:3px;">Eyebrow / label / CTA</div></div>
+    <div class="type-sample" style="font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--bright);">Te invitamos a la demo en vivo</div>
+  </div>
+  <div class="type-row">
+    <div class="type-spec"><div class="sz">13–14px · Regular</div><div class="det">tracking 0</div><div class="det" style="color:var(--bright);margin-top:3px;">UI / tabla goalbus</div></div>
+    <div class="type-sample" style="font-size:14px;font-weight:400;color:var(--tp);">Portal Norte → Centro · sentido norte · 06:00 – 09:00</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     COMPONENTES
+══════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">04 — Componentes visuales</div>
+    <h2>Primitivas de UI<span>.</span></h2>
+    <p>Bloques reutilizables para interfaces goalbus, slides, documentos y materiales de cliente.</p>
+  </div>
+
+  <div class="comp-row">
+    <div class="comp-preview">
+      <span class="btn-primary">Ver la demo</span>
+      <span class="btn-outline">Más info</span>
+    </div>
+    <div class="comp-spec">
+      <strong>Button</strong> — CTA primario: sólido teal sobre navy. Outline: stroke teal. Ambos: Montserrat Bold 13px, UPPERCASE, letter-spacing 2px, border-radius 4px. El primary es el <em>único</em> elemento relleno en teal por pieza.
+    </div>
+  </div>
+
+  <div class="comp-row">
+    <div class="comp-preview">
+      <span class="badge"><span class="badge-dot"></span>Demo Day</span>
+      <span class="badge" style="color:var(--ok);border-color:var(--ok);"><span class="badge-dot" style="background:var(--ok);"></span>Publicado</span>
+      <span class="badge" style="color:var(--warn);border-color:var(--warn);"><span class="badge-dot" style="background:var(--warn);"></span>Conflicto</span>
+    </div>
+    <div class="comp-spec">
+      <strong>Badge / Pill</strong> — pill con borde, fondo wash y punto interior. Border-radius 999px. Siempre uppercase + letter-spacing. Tono accent para eventos, ok/warn/error para estados.
+    </div>
+  </div>
+
+  <div class="comp-row">
+    <div class="comp-preview">
+      <span class="line-badge">L4_R1</span>
+      <span class="line-badge" style="background:#60C6FF;">L7_R3</span>
+      <span class="line-badge" style="background:#F59E0B;">L2_R5</span>
+    </div>
+    <div class="comp-spec">
+      <strong>LineBadge</strong> — identificador compacto de línea de tránsito. Texto oscuro sobre fondo teal (o color de línea). Font-size 12px Bold. Border-radius 4px.
+    </div>
+  </div>
+
+  <div class="comp-row">
+    <div class="comp-preview">
+      <span class="status-dot"><span class="dot" style="background:var(--ok);"></span>Publicado</span>
+      <span class="status-dot"><span class="dot" style="background:var(--warn);"></span>Solape</span>
+      <span class="status-dot"><span class="dot" style="background:var(--err);"></span>Sin conductor</span>
+    </div>
+    <div class="comp-spec">
+      <strong>StatusDot</strong> — indicador de estado: punto de 8px + texto. Tonos ok/warn/error. Siempre en tablas de programación y listas de viajes.
+    </div>
+  </div>
+
+  <div class="comp-row">
+    <div class="comp-preview" style="padding:12px 0;">
+      <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:14px 18px;width:100%;">
+        <span class="eyebrow" style="font-size:11px;letter-spacing:2px;">Te invitamos</span>
+        <div style="font-size:16px;font-weight:700;color:var(--tp);margin-top:6px;letter-spacing:-.5px;">Línea 4 · Ruta R1</div>
+      </div>
+    </div>
+    <div class="comp-spec">
+      <strong>Card</strong> — superficie bg-card (#0C102C), 1px hairline border rgba(157,178,188,0.12), border-radius 4px. Sin sombra de color. Hover: border vira a accent-base. No usar fondos blancos ni radios &gt;8px.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     VISUALIZACIÓN DE DATOS
+══════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">05 — Visualización de datos</div>
+    <h2>Sistema de gráficas<span>.</span></h2>
+    <p>Paleta extendida de 5 tonos para gráficas multi-serie. El Gantt usa teal mono-tonal (regla de un acento por pieza). Gridlines sutiles, sin fondos blancos.</p>
+  </div>
+
+  <div class="label">Paleta de series — multi-serie</div>
+  <div class="chart-series" style="margin-bottom:28px;">
+    <div class="series-chip"><span class="series-dot" style="background:#6DFFE7;"></span><span class="series-name">chart-1</span><span class="series-hex">#6DFFE7</span></div>
+    <div class="series-chip"><span class="series-dot" style="background:#60C6FF;"></span><span class="series-name">chart-2</span><span class="series-hex">#60C6FF</span></div>
+    <div class="series-chip"><span class="series-dot" style="background:#A78BFA;"></span><span class="series-name">chart-3</span><span class="series-hex">#A78BFA</span></div>
+    <div class="series-chip"><span class="series-dot" style="background:#34D399;"></span><span class="series-name">chart-4</span><span class="series-hex">#34D399</span></div>
+    <div class="series-chip"><span class="series-dot" style="background:#FB7185;"></span><span class="series-name">chart-5</span><span class="series-hex">#FB7185</span></div>
+    <div class="series-chip"><span class="series-dot" style="background:rgba(157,178,188,.10);border:1px solid rgba(157,178,188,.3);"></span><span class="series-name">grid</span><span class="series-hex">rgba(157,178,188,0.10)</span></div>
+    <div class="series-chip"><span class="series-dot" style="background:rgba(157,178,188,.25);border:1px solid rgba(157,178,188,.3);"></span><span class="series-name">axis</span><span class="series-hex">rgba(157,178,188,0.25)</span></div>
+  </div>
+
+  <div class="label">Gantt de programación — bloques teal mono-tonal</div>
+  <div class="gantt-preview">
+    <div class="gantt-header">
+      <div class="gantt-label-col"><span>Vehicle</span></div>
+      <div class="gantt-time-header">
+        <span>05:00</span><span>07:00</span><span>09:00</span><span>11:00</span><span>13:00</span>
+      </div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-row-label"><div class="vname">Veh_1</div><div class="vsub">Emasivo · CH131</div></div>
+      <div class="gantt-track">
+        <div class="gantt-block gantt-r" style="background:#6DFFE7;left:4%;width:18%;"><span>CH131 B80</span></div>
+        <div class="gantt-block gantt-l" style="background:#6DFFE7;left:25%;width:15%;"><span>CH131 B80</span></div>
+        <div class="gantt-block gantt-r" style="background:#6DFFE7;left:43%;width:17%;"><span>CH131 B80</span></div>
+        <div class="gantt-block gantt-l" style="background:#6DFFE7;left:63%;width:16%;"><span>CH131 B80</span></div>
+      </div>
+    </div>
+    <div class="gantt-row" style="background:rgba(157,178,188,.02);">
+      <div class="gantt-row-label"><div class="vname">Veh_2</div><div class="vsub">Emasivo · CH131</div></div>
+      <div class="gantt-track">
+        <div class="gantt-block gantt-r" style="background:#29CBB5;left:7%;width:20%;"><span>CH131 B50</span></div>
+        <div class="gantt-block gantt-l" style="background:#29CBB5;left:30%;width:18%;"><span>CH131 B50</span></div>
+        <div class="gantt-block gantt-r" style="background:#29CBB5;left:51%;width:17%;"><span>CH131 B50</span></div>
+      </div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-row-label"><div class="vname">Veh_5</div><div class="vsub">Emasivo · CH131</div></div>
+      <div class="gantt-track">
+        <div class="gantt-block gantt-r" style="background:#6DFFE7;left:10%;width:16%;"><span>CH131 B50</span></div>
+        <div class="gantt-block gantt-l" style="background:#6DFFE7;left:29%;width:18%;"><span>CH131 B50</span></div>
+        <div class="gantt-block gantt-r" style="background:#6DFFE7;left:50%;width:16%;"><span>CH131 B50</span></div>
+        <div class="gantt-block gantt-l" style="background:#6DFFE7;left:69%;width:14%;"><span>CH131 B50</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:20px;">
+    <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:16px 18px;">
+      <div class="label" style="margin-bottom:8px;">Tipos disponibles</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> GanttChart · Programación</li>
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> LineChart · KPIs en el tiempo</li>
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> BarChart · Comparativa</li>
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> DonutChart · Distribución</li>
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> Sparkline · Tendencia inline</li>
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> KPIStat · Métricas clave</li>
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> ProcessFlow · Flujo de proceso</li>
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> HierarchyTree · Jerarquía</li>
+        <li style="font-size:12px;color:var(--tm);"><span style="color:var(--bright);">—</span> Heatmap · Densidad 2D</li>
+      </ul>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:16px 18px;">
+      <div class="label" style="margin-bottom:8px;">Reglas de gridlines</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+        <li style="font-size:12px;color:var(--tm);">Grid: rgba(157,178,188,<strong style="color:var(--tp);">0.10</strong>) — muy sutil</li>
+        <li style="font-size:12px;color:var(--tm);">Eje base: rgba(157,178,188,<strong style="color:var(--tp);">0.25</strong>)</li>
+        <li style="font-size:12px;color:var(--tm);">Labels: #9DB2BC · 11px · Montserrat</li>
+        <li style="font-size:12px;color:var(--tm);">Tooltip: bg #0C102C + 1px border</li>
+        <li style="font-size:12px;color:var(--tm);">Fondo de gráfica: transparente</li>
+        <li style="font-size:12px;color:var(--tm);">Sombras: siempre negro, nunca color</li>
+      </ul>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:16px 18px;">
+      <div class="label" style="margin-bottom:8px;">KPI strip — goalbus Solution</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:baseline;gap:4px;"><span style="font-size:28px;font-weight:700;color:var(--tp);letter-spacing:-1px;">43</span><span style="font-size:13px;color:var(--tm);">Vehicles</span></div>
+        <div style="display:flex;align-items:baseline;gap:4px;"><span style="font-size:28px;font-weight:700;color:var(--tp);letter-spacing:-1px;">7648</span><span style="font-size:13px;color:var(--tm);">KM Commercial</span></div>
+        <div style="display:flex;align-items:baseline;gap:4px;"><span style="font-size:28px;font-weight:700;color:var(--tp);letter-spacing:-1px;">79%</span><span style="font-size:13px;color:var(--tm);">Commercial %</span></div>
+        <div style="font-size:11px;color:var(--tm);margin-top:4px;">Icono teal · número blanco bold 34px · label muted 12px · separadores hairline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     VOZ Y TONO
+══════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">06 — Voz y tono</div>
+    <h2>Cómo escribe goalsystems<span>.</span></h2>
+    <p>Directo y técnico. Habla con operadores y directivos de transporte masivo. Un experto que muestra, no un vendedor que convence.</p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="voice-example">
+        <div class="label-ok">✓ Correcto</div>
+        <p>"Planificamos, programamos y operamos el transporte de principio a fin."</p>
+      </div>
+      <div class="voice-example">
+        <div class="label-no">✗ Evitar</div>
+        <p style="color:var(--tm);">"Ofrecemos soluciones integrales de movilidad para la ciudad del futuro."</p>
+      </div>
+      <div class="voice-example" style="margin-top:0;">
+        <div class="label-ok">✓ Hora correcta</div>
+        <p>9:00 a.m. · 5:00 p.m. &nbsp;&nbsp; <span class="label-no" style="display:inline;">✗</span> <span style="color:var(--tm);">9:00 h · 9h</span></p>
+      </div>
+      <div class="voice-example">
+        <div class="label-ok">✓ Nombre correcto</div>
+        <p><strong>goalbus</strong> · <strong>goalsystems</strong> &nbsp;&nbsp; <span class="label-no" style="display:inline;">✗</span> <span style="color:var(--tm);">GoalBus · Goal Systems</span></p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:18px 20px;">
+        <div class="label" style="margin-bottom:10px;">Convenciones</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px;">
+          <li style="font-size:13px;color:var(--tm);"><span style="color:var(--bright);font-weight:700;">Idioma:</span> Español (LatAm) primario; inglés para mercados internacionales</li>
+          <li style="font-size:13px;color:var(--tm);"><span style="color:var(--bright);font-weight:700;">Casing:</span> Sentence case. UPPERCASE solo para eyebrows y labels (con letter-spacing)</li>
+          <li style="font-size:13px;color:var(--tm);"><span style="color:var(--bright);font-weight:700;">El punto:</span> Títulos hero terminan con punto en <span style="color:var(--bright);">#6DFFE7</span></li>
+          <li style="font-size:13px;color:var(--tm);"><span style="color:var(--bright);font-weight:700;">Fechas:</span> Miércoles 22 de julio</li>
+          <li style="font-size:13px;color:var(--tm);"><span style="color:var(--bright);font-weight:700;">Lugar:</span> Bogotá · Colombia (punto medio)</li>
+          <li style="font-size:13px;color:var(--tm);"><span style="color:var(--bright);font-weight:700;">Emoji:</span> Nunca.</li>
+          <li style="font-size:13px;color:var(--tm);"><span style="color:var(--bright);font-weight:700;">Módulos:</span> Long Distance, Map View (inglés, capitalización inicial)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ANTI-PATRONES
+══════════════════════════════════════ -->
+<section class="page">
+  <div class="section-head">
+    <div class="eyebrow">07 — Anti-patrones</div>
+    <h2>Lo que nunca hacemos<span>.</span></h2>
+  </div>
+  <div class="dont-grid">
+    <div class="dont-item">
+      <div class="dont-preview" style="background:#ffffff;"><span style="font-family:var(--font);font-size:18px;font-weight:700;color:#000;">Fondo blanco</span></div>
+      <div class="dont-label"><span>❌ Fondos blancos o claros</span><small>goalbus es dark-first siempre</small></div>
+    </div>
+    <div class="dont-item">
+      <div class="dont-preview" style="background:linear-gradient(135deg,#6B21A8,#3B82F6);"><span style="font-family:var(--font);font-size:13px;font-weight:700;color:#fff;letter-spacing:1px;">GRADIENTE EXTERNO</span></div>
+      <div class="dont-label"><span>❌ Gradientes fuera de paleta</span><small>Solo el gradiente canónico de brand</small></div>
+    </div>
+    <div class="dont-item">
+      <div class="dont-preview" style="background:var(--deep);"><span style="font-size:22px;font-weight:600;color:var(--tp);">Peso 600</span></div>
+      <div class="dont-label"><span>❌ Pesos distintos a 400/700</span><small>Nunca 500, 600 ni 800</small></div>
+    </div>
+    <div class="dont-item">
+      <div class="dont-preview" style="background:var(--deep);display:flex;gap:8px;">
+        <span style="width:24px;height:24px;border-radius:12px;background:#6DFFE7;"></span>
+        <span style="width:24px;height:24px;border-radius:12px;background:#F59E0B;"></span>
+        <span style="width:24px;height:24px;border-radius:12px;background:#3B82F6;"></span>
+      </div>
+      <div class="dont-label"><span>❌ Múltiples acentos</span><small>Solo teal, en dos tonos máximo</small></div>
+    </div>
+    <div class="dont-item">
+      <div class="dont-preview" style="background:var(--deep);"><span style="font-family:'Arial',sans-serif;font-size:20px;color:var(--tp);">Arial / Roboto</span></div>
+      <div class="dont-label"><span>❌ Otras tipografías</span><small>Solo Montserrat 400 y 700</small></div>
+    </div>
+    <div class="dont-item">
+      <div class="dont-preview" style="background:var(--deep);"><span style="font-size:18px;">😊 🚌 📊</span></div>
+      <div class="dont-label"><span>❌ Emoji</span><small>Nunca en ningún material</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PLATAFORMAS
+══════════════════════════════════════ -->
+<section class="page" style="border-bottom:none;">
+  <div class="section-head">
+    <div class="eyebrow">08 — Multiplataforma</div>
+    <h2>Una identidad, todos los soportes<span>.</span></h2>
+    <p>El sistema de diseño goalsystems es plataforma-agnóstico. Los mismos tokens y activos funcionan en web, slides, documentos, Figma, Canva e Illustrator.</p>
+  </div>
+
+  <div class="grid-4">
+    <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--bright);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">Figma</div>
+      <div style="font-size:12px;color:var(--tm);line-height:1.6;">Importar tokens.json via Tokens Studio. Fuente: Montserrat (nativa). Color styles + text styles desde este brand book.</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--bright);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">PowerPoint</div>
+      <div style="font-size:12px;color:var(--tm);line-height:1.6;">Theme colors de los 10 slots. Slide Master con fondo #00001B. Instalar Montserrat desde Google Fonts.</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--bright);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">Canva</div>
+      <div style="font-size:12px;color:var(--tm);line-height:1.6;">Brand Kit: upload logos de assets/, colores de paleta, fuente Montserrat (nativa en Canva).</div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--bright);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">Illustrator</div>
+      <div style="font-size:12px;color:var(--tm);line-height:1.6;">Swatches desde los valores hex/RGB. Guardar como .ase para compartir. Paragraph styles desde la escala tipográfica.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:28px;background:var(--card);border:1px solid var(--lc);border-radius:4px;padding:20px 24px;display:flex;align-items:center;gap:24px;">
+    <div>
+      <div class="eyebrow" style="font-size:11px;letter-spacing:2px;">Fuente de verdad única</div>
+      <div style="font-size:15px;font-weight:700;color:var(--tp);margin-top:6px;">tokens/tokens.json → todos los formatos</div>
+      <div style="font-size:13px;color:var(--tm);margin-top:4px;">W3C DTCG format · importable via Tokens Studio · transformable a CSS, SCSS, iOS, Android con Style Dictionary</div>
+    </div>
+    <div style="margin-left:auto;text-align:right;">
+      <div style="font-size:11px;color:var(--tm);">Ver guía completa:</div>
+      <div style="font-size:13px;font-weight:700;color:var(--bright);margin-top:3px;">guidelines/platform-setup.md</div>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;padding-top:28px;border-top:1px solid rgba(157,178,188,.12);display:flex;align-items:center;justify-content:space-between;">
+    <img src="../assets/goal-logo-white.png" alt="goalsystems" style="height:28px; width:auto; display:block; flex:none;" onerror="this.style.display='none'">
+    <span style="font-size:13px;color:var(--tm);">goalsystems Brand Book · v1.0 · Junio 2026 · goalsystems.com</span>
+    <img src="../assets/goal-small-white.svg" alt="g" style="height:28px; width:auto; display:block; flex:none; opacity:.5;" onerror="this.style.display='none'">
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Chart structure tokens" subtitle="Grid, axis, label and tooltip tokens for all chart types" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; background: var(--gs-bg-deep); font-family: var(--gs-font); }
+  .wrap { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .chip { width: 36px; height: 16px; border-radius: 3px; flex: none; }
+  .tok { color: var(--gs-accent-bright); font-size: 12px; font-weight: 700; width: 160px; font-family: monospace; }
+  .val { color: var(--gs-text-muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row"><div class="chip" style="background:rgba(157,178,188,0.10);border:1px solid rgba(157,178,188,0.3)"></div><span class="tok">--gs-chart-grid</span><span class="val">rgba(157,178,188,0.10) — gridlines</span></div>
+  <div class="row"><div class="chip" style="background:rgba(157,178,188,0.25);border:1px solid rgba(157,178,188,0.3)"></div><span class="tok">--gs-chart-axis</span><span class="val">rgba(157,178,188,0.25) — axis baseline</span></div>
+  <div class="row"><div class="chip" style="background:#9db2bc"></div><span class="tok">--gs-chart-label</span><span class="val">#9db2bc — tick labels (11px)</span></div>
+  <div class="row"><div class="chip" style="background:#0C102C;border:1px solid rgba(157,178,188,0.20)"></div><span class="tok">--gs-tooltip-bg</span><span class="val">#0C102C + 1px border — floating tooltip</span></div>
+</div>
+</body>
+</html>

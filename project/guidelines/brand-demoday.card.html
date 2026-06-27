@@ -1,0 +1,42 @@
+<!-- @dsCard group="Brand" viewport="700x260" name="Demo Day mark" subtitle="Event sub-brand with teal halo. Network map behind, mark highlighted — company & event complement each other" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; font-family: var(--gs-font); }
+  .canvas {
+    position: relative; height: 260px; overflow: hidden;
+    background-color: #00001B; background-image: var(--gs-bg-gradient);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .net { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0.62); opacity: 0.42; }
+  .mark { position: relative; z-index: 2; height: 88px; filter: drop-shadow(0 8px 30px rgba(0,0,0,0.55)); }
+  .glow { position: absolute; z-index: 1; width: 320px; height: 160px; left: 50%; top: 50%; transform: translate(-50%,-50%);
+          background: radial-gradient(closest-side, rgba(41,203,181,0.22), rgba(41,203,181,0) 72%); }
+  .sig { position: absolute; z-index: 3; left: 22px; bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .sig img { height: 24px; }
+  .sig span { color: var(--gs-text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="net" width="520" height="420" viewBox="0 0 520 420" fill="none" aria-hidden="true">
+    <polyline points="30,150 110,150 220,150 300,150 400,150 490,150" fill="none" stroke="#29CBB5" stroke-width="3.5" stroke-linecap="round"/>
+    <polyline points="300,40 300,100 300,150 300,250 300,370" fill="none" stroke="#29CBB5" stroke-width="3.5" stroke-linecap="round"/>
+    <polyline points="30,100 110,100 220,100 300,100" fill="none" stroke="#29CBB5" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+    <polyline points="400,150 400,260 490,260" fill="none" stroke="#29CBB5" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+    <circle cx="300" cy="150" r="9" fill="#0C102C" stroke="#29CBB5" stroke-width="3"/>
+    <circle cx="30" cy="150" r="7" fill="#6DFFE7"/><circle cx="300" cy="40" r="7" fill="#6DFFE7"/>
+    <circle cx="300" cy="370" r="7" fill="#6DFFE7"/><circle cx="490" cy="260" r="6" fill="#6DFFE7"/>
+  </svg>
+  <span class="glow"></span>
+  <img class="mark" src="../assets/demoday-anthracite.svg" alt="Demo Day" />
+  <div class="sig">
+    <img src="../assets/goal-logo-white.png" alt="goalsystems" />
+    <span>organiza</span>
+  </div>
+</div>
+</body>
+</html>

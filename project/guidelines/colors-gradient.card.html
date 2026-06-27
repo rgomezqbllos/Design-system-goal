@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x200" name="Canonical background gradient" subtitle="Teal halo top-right, depth bottom-left — mandatory on dark pieces" -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  html, body { margin: 0; font-family: var(--gs-font); }
+  .canvas {
+    height: 200px;
+    background-color: #00001B;
+    background-image: var(--gs-bg-gradient);
+    display: flex; align-items: flex-end; padding: 20px 24px;
+  }
+  .tag { color: var(--gs-text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tag b { color: var(--gs-text-primary); font-weight:700; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="tag"><b>--gs-bg-gradient</b> &nbsp; radial teal halo 88% 8% · radial depth 15% 100% · linear 150°</div>
+</div>
+</body>
+</html>
